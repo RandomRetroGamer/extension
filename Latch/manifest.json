@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Latch — Website & Google Docs Lock",
+  "version": "1.2.0",
+  "description": "Protect websites and individual Google files with a local PIN. Keep working uninterrupted and lock each tab after inactivity.",
+  "permissions": ["storage", "tabs", "alarms", "webNavigation", "declarativeNetRequestWithHostAccess", "scripting", "idle"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Latch",
+    "default_icon": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" }
+  },
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" },
+  "web_accessible_resources": [
+    { "resources": ["locked.html"], "matches": ["http://*/*", "https://*/*"] }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Locked · Latch</title>
+  <link rel="icon" href="32.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="locked.js"></script>
+</head>
+<body class="wall">
+  <main class="card center">
+    <header>
+      <div class="brand"><img src="48.png" alt="">Latch</div>
+      <span class="badge"><i data-icon="shield"></i>Protected</span>
+    </header>
+    <img class="art" src="lock.svg" alt="">
+    <h1 id="headline">This page is locked</h1>
+    <p id="host"></p>
+    <button class="primary" id="continue" hidden>Continue to site</button>
+    <form id="unlock" autocomplete="off" hidden>
+      <div id="fields"></div>
+      <div id="feedback" role="alert" hidden></div>
+      <button class="primary"><i data-icon="unlock"></i>Unlock this tab</button>
+      <p class="fine" id="idleHint"></p>
+    </form>
+    <button class="back" id="leave"><i data-icon="back"></i>Go to a new tab</button>
+  </main>
+</body>
+</html>

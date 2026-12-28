@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Latch</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header>
+    <div class="brand"><img src="48.png" alt="">Latch</div>
+    <span class="badge" id="local"><i data-icon="shield"></i>Local only</span>
+    <div class="tools" id="tools" hidden>
+      <button id="settings" class="compact"><i data-icon="settings"></i>Change PIN</button>
+      <button id="signout" class="icon" aria-label="Lock settings" title="Lock settings"><i data-icon="exit"></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="auth" class="center" hidden>
+      <img class="art" src="lock.svg" alt="">
+      <h1 id="headline"></h1>
+      <p id="intro"></p>
+      <form id="authenticate" autocomplete="off">
+        <div id="authFields"></div>
+        <button class="primary" id="submit"><span></span><i data-icon="arrow"></i></button>
+      </form>
+      <button class="soft" id="instantLock" hidden><i data-icon="lock"></i>Lock all now</button>
+      <p class="fine" id="hint"></p>
+    </section>
+    <section id="home" hidden>
+      <div class="row title">
+        <h1>Protected <span id="count"></span></h1>
+        <button class="primary compact" id="add"><i data-icon="plus"></i>Add</button>
+      </div>
+      <div id="current" class="row tile" hidden>
+        <div class="grow"><small id="currentKind"></small><strong id="currentName"></strong></div>
+        <button class="soft compact" id="quick"><i data-icon="lock"></i>Lock</button>
+      </div>
+      <div class="segments" id="filters" aria-label="Filter protected items">
+        <button data-kind="all" aria-pressed="true">All</button>
+        <button data-kind="site">Websites</button>
+        <button data-kind="doc">Google files</button>
+      </div>
+      <div id="items"></div>
+      <div id="empty" class="center">
+        <div class="empty-icon"><i data-icon="shield"></i></div>
+        <h2 id="emptyTitle"></h2>
+        <p>Use Add to protect a website or a Google file.</p>
+      </div>
+      <button id="idleSettings"><i data-icon="clock"></i>Lock after inactivity<span id="idleValue"></span><i data-icon="chevron"></i></button>
+      <button class="soft" id="lockAll"><i data-icon="lock"></i>Lock all now</button>
+    </section>
+    <section id="idleEditor" hidden>
+      <button class="back"><i data-icon="back"></i>Protected items</button>
+      <h1>Inactivity timer</h1>
+      <p>Typing, scrolling or moving your pointer resets the timer for that tab only.</p>
+      <form id="idleForm">
+        <label for="minutes">Lock after</label>
+        <div class="field"><input id="minutes" type="number" min="1" max="1440" step="1" required inputmode="numeric" aria-describedby="timerHint"><span>minutes</span></div>
+        <div class="segments" id="presets">
+          <button type="button" data-time="1">1 min</button>
+          <button type="button" data-time="5">5 min</button>
+          <button type="button" data-time="15">15 min</button>
+          <button type="button" data-time="30">30 min</button>
+        </div>
+        <p class="note" id="timerHint">Choose 1–1,440 minutes. A shorter timer may lock tabs that are already idle.</p>
+        <button class="primary"><i data-icon="clock"></i>Save timer</button>
+      </form>
+    </section>
+    <section id="editor" hidden>
+      <button class="back"><i data-icon="back"></i>Protected items</button>
+      <h1>Add protection</h1>
+      <form id="addForm" autocomplete="off">
+        <div class="segments" id="types" aria-label="Protection type">
+          <button type="button" data-kind="site"><i data-icon="globe"></i>Website</button>
+          <button type="button" data-kind="doc"><i data-icon="file"></i>Google Docs</button>
+        </div>
+        <label id="addressLabel" for="address">Website address</label>
+        <input id="address" required maxlength="4096" spellcheck="false" inputmode="url">
+        <div id="nameField" hidden>
+          <label for="fileName">File nickname <em>Optional</em></label>
+          <input id="fileName" maxlength="80" placeholder="e.g. Personal notes">
+        </div>
+        <p class="note" id="scope"></p>
+        <button class="primary"><i data-icon="lock"></i>Add protection</button>
+      </form>
+    </section>
+    <section id="security" hidden>
+      <button class="back"><i data-icon="back"></i>Protected items</button>
+      <h1>Change PIN</h1>
+      <p>Changing your PIN locks all protected tabs.</p>
+      <form id="changeForm" autocomplete="off">
+        <div id="changeFields"></div>
+        <button class="primary">Save new PIN<i data-icon="arrow"></i></button>
+      </form>
+    </section>
+    <div id="feedback" role="status" hidden></div>
+  </main>
+</body>
+</html>
